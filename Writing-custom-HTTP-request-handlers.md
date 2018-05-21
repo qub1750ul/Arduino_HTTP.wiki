@@ -1,5 +1,5 @@
 Request handlers are functions with a specific prototype that can be bind to a server's request dispatcher.  
-They return nothing and only accept fixed formal parameters.  
+They return nothing and only accept fixed parameters.  
 For convenience a helper macro is provided to implement these functions trough the ```httpRequestHandler.hpp``` header.   
 
 Typical implementation:
@@ -16,12 +16,12 @@ This syntax creates a function named **customHandler** which can be used as requ
 Binding is done as follows:
 
 ```c++
-// Assume a HTTP Server is already instantiated, with name **server**
+// Assume a HTTP Server is already instantiated, named server
 // We'll bind our fresh new handler to manage GET requests
 
 server.GET_requestHandler = customHandler ;
 
-// From now on, every time the server receiver a GET request **customHandler** is invoked
+// From now on, every time the server receiver a GET request, customHandler is invoked
 ```
 
 Handlers for GET and HEAD requests are automatically assigned upon server instatiation to conform to the standard.  
